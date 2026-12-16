@@ -44,8 +44,6 @@ A student-focused SDG 4 capstone prototype. LearnMate provides a subject-aware t
 - `POST /api/quiz` — `{ "topic": "...", "answers": ["b", "a", "c"] }`
 - `GET /health` — status check
 
-## Suggested GitHub publication
-Create a public repository named `learnmate-sdg4-capstone`, upload the contents of this folder, and paste the repository URL into your final assignment document. The repository link is intentionally left blank until you publish it under your own GitHub account.
 
 ## Future scope
 Connect a hosted LLM (OpenAI or Hugging Face inference), add multilingual support, upload-and-summarize notes, teacher/admin analytics, accessibility features, adaptive quizzes, and secure student accounts.
