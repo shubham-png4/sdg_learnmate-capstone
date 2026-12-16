@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LearnMate — AI Learning Assistant</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><div class="shell">
+<aside class="sidebar"><div class="brand"><span class="logo">✦</span><span>LearnMate</span></div>
+<div class="side-label">WORKSPACE</div><button class="nav active" onclick="showTab('tutor',this)">⌂ &nbsp; Learning Studio</button>
+<button class="nav" onclick="showTab('quiz',this)">▤ &nbsp; Quick Quiz</button>
+<div class="side-label">YOUR LEARNING</div><div class="mini-card"><div class="mini-icon">◎</div><div><b>Keep it consistent</b><small>Small steps, big progress.</small></div></div>
+<div class="side-bottom">SDG 4 · QUALITY EDUCATION<br><small>Capstone prototype</small></div></aside>
+<main class="main"><header><div><div class="eyebrow">YOUR PERSONAL STUDY COMPANION</div><h1>Good to see you, learner <span>✦</span></h1><p class="sub">Understand concepts. Practice confidently. Learn at your pace.</p></div><div class="avatar">S</div></header>
+<section class="stats"><div class="stat"><span>QUESTIONS ASKED</span><b id="questions">0</b><small>Learning conversations</small></div><div class="stat"><span>QUIZZES COMPLETED</span><b id="quizzes">0</b><small>Practice sessions</small></div><div class="stat"><span>QUIZ AVERAGE</span><b id="average">0%</b><small>Keep improving</small></div></section>
+<section id="tutor" class="panel"><div class="panel-head"><div><div class="eyebrow">LEARNING STUDIO</div><h2>Ask your study buddy</h2><p>Choose a subject and level, then ask any question.</p></div><span class="live"><i></i> READY TO HELP</span></div>
+<div class="controls"><label>SUBJECT<select id="subject"><option>Mathematics</option><option>Computer Science</option><option>Science</option></select></label><label>LEARNING LEVEL<select id="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label></div>
+<div class="chat" id="chat"><div class="bot"><div class="bot-icon">✦</div><div><b>LearnMate</b><p>Hey! I'm ready to help you learn. Ask me about derivatives, Laplace transforms, DBMS, Python loops, photosynthesis, or Newton's laws.</p></div></div></div>
+<div class="ask-row"><input id="question" placeholder="e.g. Explain Laplace transform in simple steps..." onkeydown="if(event.key==='Enter')ask()"><button onclick="ask()">Ask LearnMate ↗</button></div><div class="hint">Tip: Be specific — include the topic, formula, or question you are stuck on.</div></section>
+<section id="quiz" class="panel hidden"><div class="eyebrow">KNOWLEDGE CHECK</div><h2>Quick learning quiz</h2><p class="sub">Three short questions to reinforce the basics.</p>
+<div class="q"><b>1. What does a derivative describe?</b><label><input type="radio" name="q1" value="a"> Area under a curve</label><label><input type="radio" name="q1" value="b"> Rate of change</label><label><input type="radio" name="q1" value="c"> A constant value</label></div>
+<div class="q"><b>2. Which SQL key uniquely identifies a row?</b><label><input type="radio" name="q2" value="a"> Primary key</label><label><input type="radio" name="q2" value="b"> Foreign key</label><label><input type="radio" name="q2" value="c"> Duplicate key</label></div>
+<div class="q"><b>3. Which law is written F = m × a?</b><label><input type="radio" name="q3" value="a"> First law</label><label><input type="radio" name="q3" value="b"> Third law</label><label><input type="radio" name="q3" value="c"> Second law</label></div>
+<button onclick="submitQuiz()">Submit answers</button><div id="quiz-result"></div></section>
+<footer>Built for accessible, self-paced learning · LearnMate Capstone · SDG 4</footer></main></div>
+<script>
+async function refreshStats(){let s=await fetch('/api/stats').then(r=>r.json());questions.textContent=s.questions;quizzes.textContent=s.quizzes;average.textContent=s.average+'%'}
+function showTab(id,el){document.getElementById('tutor').classList.toggle('hidden',id!=='tutor');document.getElementById('quiz').classList.toggle('hidden',id!=='quiz');document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));el.classList.add('active')}
+async function ask(){let input=document.getElementById('question'),q=input.value.trim();if(!q)return;let chat=document.getElementById('chat');chat.insertAdjacentHTML('beforeend',`<div class="user"><b>You</b><p>${escapeHtml(q)}</p></div>`);input.value='';let res=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,subject:subject.value,level:level.value})}).then(r=>r.json());chat.insertAdjacentHTML('beforeend',`<div class="bot"><div class="bot-icon">✦</div><div><b>LearnMate</b><p>${escapeHtml(res.answer).replaceAll('\\n','<br>')}</p></div></div>`);chat.scrollTop=chat.scrollHeight;refreshStats()}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function submitQuiz(){let a=[1,2,3].map(i=>document.querySelector(`input[name=q${i}]:checked`)?.value||'');let r=await fetch('/api/quiz',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic:'Learning basics',answers:a})}).then(x=>x.json());document.getElementById('quiz-result').innerHTML=`<b>Your score: ${r.score}/${r.total}</b><p>${r.message}</p>`;refreshStats()}
+refreshStats();
+</script></body></html>
