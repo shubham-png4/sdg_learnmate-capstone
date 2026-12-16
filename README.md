@@ -29,7 +29,7 @@ A student-focused SDG 4 capstone prototype. LearnMate provides a subject-aware t
 4. Install dependencies: `pip install -r requirements.txt`
 5. Start the app: `python app.py`
 6. Open **http://127.0.0.1:5000** in your browser.
-Or 
+     Or 
 1)python -m pip install -r .\learnmate_capstone\requirements.txt 
 (Wait until installation finishes. You should see something like:
 
