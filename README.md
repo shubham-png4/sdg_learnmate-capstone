@@ -37,6 +37,8 @@ Successfully installed Flask ...)
 2.python .\learnmate_capstone\app.py
 3.http://127.0.0.1:5000
 
+
+Demo :https://drive.google.com/file/d/1bELGEqFbxdN3p7oXlrETxV0b0scNtEjt/view?usp=drivesdk
 ## Test the app
 - Ask Mathematics: `Explain Laplace transform`
 - Ask Computer Science: `What is DBMS?`
